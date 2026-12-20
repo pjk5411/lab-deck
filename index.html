@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050915">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="노션에 쌓인 75종 과학 실험을 수업·영재·연수·강의에서 바로 꺼내 쓰는 실험 덱(Lab Deck) 허브 런처">
+<title>🧪 재국 님 실험 덱 (Lab Deck)</title>
+<style>
+/* ==========================================================================
+   실험 덱 (Lab Deck) 허브 런처 — 코스믹 글래스
+   이 화면이 될 수 있는 것 셋: ① 밤하늘 아래 유리 실험대 ② 암실 전시장의 발광 패널
+   ③ 우주정거장 관제 콘솔. 고른 것: ③ — 짙은 네이비 바탕(#050915) 위에 옅은 성운
+   글로우와 별, 글래스 패널이 떠 있고 분야 신호색(빛=로즈, 힘=시안, 전기·물질=골드,
+   생명=민트)만 선명하게 쓴다.
+   ========================================================================== */
+:root{
+  --bg:#050915;
+  --ink:#eef4ff;
+  --ink2:#b7c7e3;
+  --mute:#8599bb;
+  --glass:rgba(255,255,255,.055);
+  --glass2:rgba(255,255,255,.09);
+  --line:rgba(173,199,255,.16);
+  --line2:rgba(173,199,255,.30);
+  --c-light:#ff6b81;
+  --c-force:#35d0ff;
+  --c-matter:#ffb020;
+  --c-bio:#4ade80;
+  --radius:20px;
+  --font:'Pretendard','Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;
+  --display:'Jua','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',sans-serif;
+  --num:'Barlow Condensed','Pretendard',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg);scroll-behavior:smooth}
+body{
+  margin:0;min-height:100dvh;color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;
+  background:
+    radial-gradient(1100px 640px at 88% -14%, rgba(53,208,255,.17), transparent 62%),
+    radial-gradient(920px 600px at -12% 4%, rgba(139,92,246,.16), transparent 62%),
+    radial-gradient(900px 620px at 50% 112%, rgba(255,107,129,.11), transparent 62%),
+    linear-gradient(180deg,#050915 0%,#070d20 42%,#050915 100%);
+  background-attachment:fixed;
+  overflow-x:hidden;
+  -webkit-tap-highlight-color:transparent;
+  word-break:keep-all;
+}
+body.modal-open{overflow:hidden}
+button{font-family:inherit;color:inherit}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+[hidden]{display:none !important}
+
+/* 별 — CSS만으로 그리는 고정 별밭 */
+.stars{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.4px 1.4px at 8% 14%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 21% 32%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 34% 9%, rgba(190,230,255,.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 46% 24%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 59% 12%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 72% 29%, rgba(255,220,235,.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 86% 8%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 38%, rgba(190,230,255,.55) 50%, transparent 51%),
+    radial-gradient(1px 1px at 13% 68%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 66% 72%, rgba(255,255,255,.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 82%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 29% 88%, rgba(190,230,255,.45) 50%, transparent 51%);
+  background-repeat:no-repeat;
+}
+.stars::after{content:"";position:absolute;inset:0;opacity:.55;animation:twinkle 6s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(1px 1px at 17% 48%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 52% 58%, rgba(255,255,255,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 77% 52%, rgba(190,230,255,.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 38% 78%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 97% 66%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 4% 40%, rgba(255,255,255,.5) 50%, transparent 51%);
+  background-repeat:no-repeat;
+}
+@keyframes twinkle{from{opacity:.25}to{opacity:.75}}
+
+/* ── 상단 바 ─────────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top)) clamp(16px,4vw,32px) 10px;
+  background:linear-gradient(180deg, rgba(5,9,21,.92), rgba(5,9,21,.62));
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(173,199,255,.10);
+}
+.brand{display:flex;align-items:baseline;gap:8px;min-width:0;font-family:var(--display);font-size:20px;color:#f4f9ff;letter-spacing:-.01em;white-space:nowrap}
+.brand .b-ico{font-size:19px;transform:translateY(1px)}
+.brand .b-sub{font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+.btn-random{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(125,211,252,.48);color:#f2f9ff;font-weight:800;font-size:14.5px;white-space:nowrap;
+  background:linear-gradient(135deg, rgba(53,208,255,.24), rgba(139,92,246,.26));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 8px 26px rgba(53,208,255,.16);
+  transition:transform .12s, border-color .16s, box-shadow .16s;
+}
+.btn-random:hover{border-color:#9fe3ff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10), 0 10px 30px rgba(53,208,255,.26)}
+.btn-random:active{transform:scale(.96)}
+.btn-random .r-short{display:none}
+
+/* ── 본문 ────────────────────────────────────────────────── */
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:clamp(22px,4vw,44px) clamp(16px,4vw,32px) calc(36px + env(safe-area-inset-bottom))}
+
+.hero{display:flex;flex-direction:column;gap:14px;margin-bottom:clamp(20px,3vw,30px)}
+.hero h1{
+  margin:0;font-family:var(--display);font-weight:400;font-size:clamp(34px,5.2vw,54px);line-height:1.08;letter-spacing:-.01em;
+  color:#f6fbff;
+  background:linear-gradient(118deg,#ffffff 8%,#b9e8ff 56%,#ffd6e0 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub{margin:0;max-width:660px;font-size:clamp(15px,1.5vw,17px);line-height:1.62;color:var(--ink2)}
+.hero-sub b{color:#fff;font-weight:800}
+.search{
+  display:flex;align-items:center;gap:10px;width:100%;max-width:620px;height:52px;padding:0 8px 0 16px;
+  border-radius:16px;border:1px solid var(--line);background:var(--glass);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:border-color .16s, box-shadow .16s;
+}
+.search:focus-within{border-color:#7dd3fc;box-shadow:0 0 0 4px rgba(53,208,255,.14)}
+.search .s-ico{font-size:17px;opacity:.9;flex:0 0 auto}
+.search input{flex:1 1 auto;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--ink);font-size:16px}
+.search input::placeholder{color:#7b8fb1}
+.search input::-webkit-search-cancel-button,.search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
+#qClear{flex:0 0 auto;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.09);color:#cfe0ff;font-size:15px;cursor:pointer}
+#qClear:hover{background:rgba(255,255,255,.16)}
+
+/* 필터 패널 */
+.filters{
+  display:flex;flex-direction:column;gap:12px;padding:14px;margin-bottom:14px;border-radius:22px;
+  border:1px solid var(--line);background:var(--glass);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.cats,.targets{display:flex;flex-wrap:wrap;gap:8px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.cat,.tchip,.toggle{
+  min-height:44px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+  color:var(--ink2);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  transition:background .16s, border-color .16s, color .16s, transform .1s;
+}
+.cat{padding:0 16px;font-size:14px}
+.cat .cnt{font-weight:800;opacity:.72;font-size:13px;margin-left:1px}
+.cat:hover,.tchip:hover,.toggle:hover{color:#fff;border-color:var(--line2);background:rgba(255,255,255,.075)}
+.cat:active,.tchip:active,.toggle:active{transform:scale(.97)}
+.cat[aria-pressed="true"]{color:#06101f;border-color:transparent;background:linear-gradient(135deg,#ffffff,#cfeaff);box-shadow:0 6px 22px rgba(125,211,252,.24)}
+.cat[aria-pressed="true"][data-cat="light"]{background:linear-gradient(135deg,#ffd3da,#ff6b81);box-shadow:0 6px 22px rgba(255,107,129,.28)}
+.cat[aria-pressed="true"][data-cat="force"]{background:linear-gradient(135deg,#cdf4ff,#35d0ff);box-shadow:0 6px 22px rgba(53,208,255,.28)}
+.cat[aria-pressed="true"][data-cat="matter"]{background:linear-gradient(135deg,#ffe6ae,#ffb020);box-shadow:0 6px 22px rgba(255,176,32,.28)}
+.cat[aria-pressed="true"][data-cat="bio"]{background:linear-gradient(135deg,#cdfadf,#4ade80);box-shadow:0 6px 22px rgba(74,222,128,.28)}
+.cat[aria-pressed="true"] .cnt{opacity:.82}
+.tchip{padding:0 14px;border-radius:13px;font-size:13.5px}
+.tchip[aria-pressed="true"]{color:#06101f;border-color:transparent;background:linear-gradient(135deg,#ffffff,#cfeaff);box-shadow:0 4px 16px rgba(125,211,252,.2)}
+.toggle{padding:0 14px;border-radius:13px;font-size:13.5px}
+.toggle .tg-track{width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.14);position:relative;transition:background .18s;flex:0 0 auto}
+.toggle .tg-knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s}
+.toggle[aria-pressed="true"]{color:#072414;border-color:transparent;background:linear-gradient(135deg,#d9ffe7,#4ade80);box-shadow:0 4px 16px rgba(74,222,128,.24)}
+.toggle[aria-pressed="true"] .tg-track{background:rgba(4,36,20,.38)}
+.toggle[aria-pressed="true"] .tg-knob{transform:translateX(14px)}
+
+/* 결과 줄 */
+.resultbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:44px;margin:2px 2px 12px}
+.result-count{margin:0;font-size:14.5px;font-weight:700;color:var(--ink2);line-height:1.45}
+.result-count b{color:#fff;font-weight:800}
+.result-hint{font-weight:500;color:var(--mute)}
+.btn-reset{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#d5e3fb;font-weight:700;font-size:13.5px;cursor:pointer}
+.btn-reset:hover{background:rgba(255,255,255,.1);border-color:#7dd3fc}
+
+/* 카드 그리드 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.ecard{
+  --cc:#7dd3fc;--cc-soft:rgba(125,211,252,.16);
+  position:relative;display:flex;flex-direction:column;gap:10px;width:100%;min-height:178px;text-align:left;text-decoration:none;
+  padding:17px 18px 15px;border-radius:20px;border:1px solid var(--line);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden;
+  background:linear-gradient(160deg, rgba(255,255,255,.078), rgba(255,255,255,.026));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.ecard[data-cat="light"]{--cc:#ff6b81;--cc-soft:rgba(255,107,129,.16)}
+.ecard[data-cat="force"]{--cc:#35d0ff;--cc-soft:rgba(53,208,255,.16)}
+.ecard[data-cat="matter"]{--cc:#ffb020;--cc-soft:rgba(255,176,32,.16)}
+.ecard[data-cat="bio"]{--cc:#4ade80;--cc-soft:rgba(74,222,128,.16)}
+.ecard::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:radial-gradient(340px 170px at 86% -8%, var(--cc-soft), transparent 72%)}
+.ecard:hover{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 16px 40px rgba(0,0,0,.42)}
+.ecard:hover::after{opacity:1}
+.ecard:active{transform:translateY(-1px) scale(.995)}
+.ec-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%;position:relative;z-index:1}
+.ec-no{font-family:var(--num);font-weight:700;font-size:21px;line-height:1;letter-spacing:.02em;color:var(--cc)}
+.ec-cat{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;
+  color:var(--cc);background:var(--cc-soft);border:1px solid transparent;border-color:var(--cc-soft)}
+.ec-status{margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;line-height:1.35;white-space:nowrap;
+  color:#bccbe6;background:rgba(255,255,255,.06);border:1px solid rgba(173,199,255,.16)}
+.ec-status.ready{color:#062414;background:linear-gradient(135deg,#d9ffe7,#4ade80);border-color:transparent}
+.ec-title{position:relative;z-index:1;display:block;margin:2px 0 0;font-size:18.5px;font-weight:800;line-height:1.32;letter-spacing:-.015em;color:#f5f9ff;overflow-wrap:anywhere}
+.ec-motion{position:relative;z-index:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;flex:1 1 auto;
+  font-size:13.5px;line-height:1.52;color:var(--ink2);overflow-wrap:anywhere}
+.ec-badges{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:8px;font-size:11.5px;font-weight:700;line-height:1.4;white-space:nowrap;
+  color:#cbd9f0;background:rgba(255,255,255,.055);border:1px solid rgba(173,199,255,.14)}
+.badge.home{color:#bdf8d2;background:rgba(74,222,128,.10);border-color:rgba(74,222,128,.34)}
+
+.empty{margin:6px 0;padding:38px 20px;text-align:center;border-radius:22px;border:1px dashed var(--line2);background:var(--glass);color:var(--ink2)}
+.empty b{display:block;font-size:18px;color:#fff;margin-bottom:6px}
+.empty button{margin-top:14px}
+
+.foot{position:relative;z-index:1;margin-top:46px;padding-top:22px;border-top:1px solid rgba(173,199,255,.10);text-align:center;color:var(--mute);font-size:13px;letter-spacing:.01em}
+
+/* ── 모달 ────────────────────────────────────────────────── */
+.modal{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:clamp(10px,3vh,26px) clamp(10px,3vw,24px)}
+.modal-back{position:absolute;inset:0;background:rgba(2,5,13,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sheet{
+  --mc:#7dd3fc;--mc-soft:rgba(125,211,252,.14);
+  position:relative;width:min(720px,100%);max-height:calc(100dvh - 20px);display:flex;flex-direction:column;overflow:hidden;border-radius:26px;
+  border:1px solid var(--line2);background:linear-gradient(168deg, rgba(19,29,56,.97), rgba(8,13,30,.985));
+  box-shadow:0 30px 90px rgba(0,0,0,.68);animation:sheetIn .22s ease both;
+}
+.sheet[data-cat="light"]{--mc:#ff6b81;--mc-soft:rgba(255,107,129,.15)}
+.sheet[data-cat="force"]{--mc:#35d0ff;--mc-soft:rgba(53,208,255,.15)}
+.sheet[data-cat="matter"]{--mc:#ffb020;--mc-soft:rgba(255,176,32,.15)}
+.sheet[data-cat="bio"]{--mc:#4ade80;--mc-soft:rgba(74,222,128,.15)}
+@keyframes sheetIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.mclose{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);
+  background:#0c1630;color:#dce9ff;font-size:17px;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.mclose:hover{background:rgba(255,255,255,.14)}
+.mbody{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:26px clamp(18px,4vw,28px) calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+.mkicker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--mc);letter-spacing:.01em}
+.mkicker .picktag{padding:4px 12px;border-radius:999px;color:#1b1302;background:linear-gradient(135deg,#ffe9a8,#ffc43d);box-shadow:0 6px 18px rgba(255,196,61,.28)}
+.mtitle{margin:0;padding-right:44px;font-size:clamp(23px,3.6vw,31px);font-weight:800;line-height:1.24;letter-spacing:-.02em;color:#f7faff;overflow-wrap:anywhere}
+.mchips{display:flex;flex-wrap:wrap;gap:7px}
+.mchips .badge{font-size:12px;padding:4px 9px}
+.mchips .ec-status{margin-left:0}
+.mchip-cat{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;color:var(--mc);background:var(--mc-soft)}
+.mblock{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.mblock h3{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--mute)}
+.mblock p{margin:0;font-size:15.5px;line-height:1.6;color:#e6eefc;font-weight:600;overflow-wrap:anywhere}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.mgrid .mblock h3{margin-bottom:4px}
+.mgrid .mblock p{font-size:14.5px;font-weight:700}
+.mpath{font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px !important;font-weight:500 !important;color:#bfe5ff !important;overflow-wrap:anywhere}
+.msec h3{margin:0 0 10px;font-size:15.5px;font-weight:800;color:#f1f7ff;display:flex;align-items:center;gap:8px}
+.msec h3 small{font-weight:600;font-size:12.5px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,225px),1fr));gap:7px}
+.steps li{display:flex;align-items:baseline;gap:9px;padding:8px 11px;border-radius:12px;border:1px solid rgba(173,199,255,.12);background:rgba(255,255,255,.03);font-size:13.5px;line-height:1.4}
+.steps .sn{flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:16px;line-height:1;color:var(--mc);min-width:20px}
+.steps .st{font-weight:800;color:#edf4ff;white-space:nowrap}
+.steps .sh{color:var(--mute);font-size:12.5px}
+.mmodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:9px}
+.mmode{position:relative;padding:12px 14px;border-radius:14px;border:1px solid rgba(173,199,255,.12);background:rgba(255,255,255,.025);color:#93a5c4;opacity:.62}
+.mmode .mmh{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;margin-bottom:4px;color:#d5e0f4}
+.mmode p{margin:0;font-size:13px;line-height:1.5}
+.mmode.is-on{opacity:1;color:#dbe7fb;border-color:var(--mc);background:var(--mc-soft)}
+.mmode.is-on .mmh{color:#fff}
+.mmode .mrec{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;color:#06101f;background:var(--mc)}
+.mcta{position:relative;padding:16px 16px 15px;border-radius:18px;border:1px solid var(--line2);
+  background:linear-gradient(150deg, rgba(125,211,252,.12), rgba(139,92,246,.10) 55%, rgba(255,255,255,.03))}
+.mcta h3{margin:0 0 6px;font-size:16px;font-weight:800;color:#fff}
+.mcta p{margin:0 0 12px;font-size:14px;line-height:1.58;color:var(--ink2)}
+.mcta p b{color:#fff}
+.reqbox{margin:0 0 12px;padding:10px 12px;border-radius:12px;border:1px dashed var(--line2);background:rgba(5,10,24,.55)}
+.req-k{display:block;font-size:11.5px;font-weight:800;color:var(--mute);letter-spacing:.04em;margin-bottom:4px}
+.mcta .reqbox .reqtext{margin:0;font-size:14.5px;line-height:1.5;font-weight:700;color:#f2f8ff;user-select:text;-webkit-user-select:text;cursor:text;overflow-wrap:anywhere}
+.mcta .req-hint{margin:-4px 0 10px;font-size:12px;line-height:1.45;color:var(--mute)}
+.mcta-actions{display:flex;flex-wrap:wrap;gap:8px}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 18px;border-radius:13px;cursor:pointer;font-weight:800;font-size:14.5px;text-decoration:none;
+  border:1px solid rgba(125,211,252,.55);color:#04131f;background:linear-gradient(135deg,#d9f4ff,#7dd3fc)}
+.mbtn:hover{filter:brightness(1.07)}
+.mbtn.ghost{background:rgba(255,255,255,.06);color:#e3eeff;border-color:var(--line2)}
+.mbtn.go{background:linear-gradient(135deg,#d9ffe7,#4ade80);border-color:transparent;color:#052012}
+.mpickrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:2px}
+.mpick-note{font-size:12.5px;color:var(--mute);font-weight:600}
+
+/* 토스트 */
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:120;
+  max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;border:1px solid var(--line2);background:rgba(14,24,48,.96);color:#f1f7ff;
+  font-size:14px;font-weight:700;text-align:center;box-shadow:0 16px 44px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ── 모바일 미세 조정 ─────────────────────────────────────── */
+@media (max-width:600px){
+  .brand .b-sub{display:none}
+  .btn-random{padding:0 14px;font-size:13.5px}
+  .filters{padding:12px;border-radius:20px;gap:10px}
+  .cats,.targets{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 26px 2px 0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px), transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px), transparent)}
+  .cats::-webkit-scrollbar,.targets::-webkit-scrollbar{display:none}
+  .cats .cat,.targets .tchip{flex:0 0 auto}
+  .cat{padding:0 13px;font-size:13.5px}
+  .tchip,.toggle{padding:0 12px;font-size:13px}
+  .frow{gap:8px}
+  .ecard{min-height:168px}
+  .hero{padding-top:4px}
+  .hero h1{font-size:clamp(32px,10vw,40px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand" aria-label="실험 덱 Lab Deck">
+    <span class="b-ico" aria-hidden="true">🧪</span>
+    <span>실험 덱</span>
+    <span class="b-sub">Lab Deck</span>
+  </div>
+  <button id="randomTop" class="btn-random" type="button" aria-label="오늘의 랜덤 픽 뽑기">
+    <span aria-hidden="true">🎲</span>
+    <span class="r-full">오늘의 랜덤 픽</span>
+    <span class="r-short">랜덤 픽</span>
+  </button>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="h1">
+    <h1 id="h1">재국 님 실험 덱</h1>
+    <p class="hero-sub" id="heroSub">노션에 쌓인 75종 과학 실험을 <b>수업 · 영재 · 연수 · 강의</b> 네 무대에서 바로 꺼내 쓰는 런처</p>
+    <label class="search" for="q">
+      <span class="s-ico" aria-hidden="true">🔍</span>
+      <input id="q" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="실험 이름·키워드 검색 (예: 레이저)" aria-label="실험 검색">
+      <button id="qClear" type="button" aria-label="검색어 지우기" hidden>✕</button>
+    </label>
+  </section>
+
+  <section class="filters" aria-label="실험 필터">
+    <div class="cats" id="cats" role="group" aria-label="분야 필터"></div>
+    <div class="frow">
+      <div class="targets" id="targets" role="group" aria-label="추천 대상 필터"></div>
+      <button id="homeToggle" class="toggle" type="button" aria-pressed="false">
+        <span class="tg-track" aria-hidden="true"><span class="tg-knob"></span></span>
+        <span>🏠 집에서 5분 가능</span>
+      </button>
+    </div>
+  </section>
+
+  <div class="resultbar">
+    <p id="resultCount" class="result-count" aria-live="polite"></p>
+    <button id="resetBtn" class="btn-reset" type="button" hidden>필터 초기화</button>
+  </div>
+
+  <section id="grid" class="grid" aria-label="실험 카드 목록"></section>
+
+  <div id="empty" class="empty" hidden>
+    <b>🔭 조건에 맞는 실험이 없어요</b>
+    <span id="emptyHint">검색어나 필터를 바꿔 보세요.</span><br>
+    <button class="btn-reset" id="emptyReset" type="button">필터 초기화</button>
+  </div>
+
+  <footer class="foot">
+    <p id="copyLine" style="margin:0">© 2026 P·J/K 과학 박재국 · All rights reserved.</p>
+  </footer>
+</main>
+
+<!-- 상세 · 랜덤 픽 모달 -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-back" data-close="1"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
+    <button class="mclose" id="mClose" type="button" aria-label="닫기" data-close="1">✕</button>
+    <div class="mbody" id="mBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="data/experiments.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = window.LAB_DECK;
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+  if(!D || !D.experiments || !D.experiments.length){
+    document.getElementById('grid').innerHTML = '<div class="empty" style="grid-column:1/-1"><b>⚠️ 실험 데이터를 불러오지 못했어요</b>data/experiments.js 파일을 확인해 주세요.</div>';
+    return;
+  }
+
+  var cats = D.categories, modes = D.modes, pages = D.standardPages, exps = D.experiments;
+  var MINI_PROMPT = false; /* 빌드: 피클 미니앱에서는 true 로 바뀐다 */
+  var catMap = {}, modeMap = {};
+  cats.forEach(function(c){ catMap[c.key] = c; });
+  modes.forEach(function(m){ modeMap[m.key] = m; });
+
+  var state = { cat: 'all', target: 'all', home: false, q: '' };
+  try{
+    var saved = JSON.parse(sessionStorage.getItem('labdeck.filters') || 'null');
+    if(saved && typeof saved === 'object'){
+      if(saved.cat === 'all' || catMap[saved.cat]) state.cat = saved.cat;
+      if(saved.target === 'all' || modeMap[saved.target]) state.target = saved.target;
+      state.home = !!saved.home;
+      state.q = typeof saved.q === 'string' ? saved.q.slice(0, 80) : '';
+    }
+  }catch(e){}
+
+  var $q = $('#q'), $grid = $('#grid'), $empty = $('#empty'), $result = $('#resultCount'), $reset = $('#resetBtn');
+  var $modal = $('#modal'), $sheet = $('#sheet'), $mbody = $('#mBody'), $toast = $('#toast');
+  var lastFocus = null, lastPickId = null, toastTimer = 0;
+
+  function saveState(){ try{ sessionStorage.setItem('labdeck.filters', JSON.stringify(state)); }catch(e){} }
+
+  function filtered(){
+    var q = state.q.trim().toLowerCase();
+    return exps.filter(function(e){
+      if(state.cat !== 'all' && e.category !== state.cat) return false;
+      if(state.target !== 'all' && e.targets.indexOf(state.target) < 0) return false;
+      if(state.home && !e.homeReady) return false;
+      if(q){
+        var hay = [e.id, e.number, e.title, e.motionPoint, e.source, catMap[e.category].label].join(' ').toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+  function isFiltered(){ return state.cat !== 'all' || state.target !== 'all' || state.home || state.q.trim() !== ''; }
+
+  /* ── 필터 UI ── */
+  function renderCats(){
+    var html = '<button type="button" class="cat" data-cat="all" aria-pressed="' + (state.cat === 'all') + '">전체<span class="cnt">(' + exps.length + ')</span></button>';
+    cats.forEach(function(c){
+      var n = D.counts.categories[c.key];
+      html += '<button type="button" class="cat" data-cat="' + c.key + '" aria-pressed="' + (state.cat === c.key) + '">' + c.emoji + ' ' + esc(c.label) + '<span class="cnt">(' + n + ')</span></button>';
+    });
+    $('#cats').innerHTML = html;
+  }
+  function renderTargets(){
+    var html = '<button type="button" class="tchip" data-target="all" aria-pressed="' + (state.target === 'all') + '">전체</button>';
+    modes.forEach(function(m){
+      html += '<button type="button" class="tchip" data-target="' + m.key + '" aria-pressed="' + (state.target === m.key) + '">' + m.emoji + ' ' + esc(m.chip) + '</button>';
+    });
+    $('#targets').innerHTML = html;
+  }
+  function syncFilterUI(){
+    $$('#cats .cat').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.cat === state.cat)); });
+    $$('#targets .tchip').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.target === state.target)); });
+    $('#homeToggle').setAttribute('aria-pressed', String(!!state.home));
+    if($q.value !== state.q) $q.value = state.q;
+    $('#qClear').hidden = !state.q;
+  }
+
+  /* ── 카드 ── */
+  function cardHtml(e){
+    var c = catMap[e.category];
+    var ready = e.status === 'ready';
+    var tag = ready ? 'a' : 'button';
+    var openAttr = ready ? ' href="' + esc(e.url) + '"' : ' type="button"';
+    var badges = e.targets.map(function(k){
+      var m = modeMap[k];
+      return '<span class="badge">' + m.emoji + ' ' + esc(m.chip) + '</span>';
+    }).join('');
+    if(e.homeReady) badges += '<span class="badge home">🏠 집 5분</span>';
+    return '<' + tag + openAttr + ' class="ecard" data-id="' + e.id + '" data-cat="' + e.category + '" aria-label="#' + e.id + ' ' + esc(e.title) + ' — ' + (ready ? '실행' : '제작 대기, 눌러서 설계 미리보기') + '">' +
+      '<span class="ec-top">' +
+        '<span class="ec-no">#' + e.id + '</span>' +
+        '<span class="ec-cat">' + c.emoji + ' ' + esc(c.label) + '</span>' +
+        '<span class="ec-status ' + (ready ? 'ready' : 'pending') + '">' + (ready ? '▶ 실행' : '📋 제작 대기') + '</span>' +
+      '</span>' +
+      '<span class="ec-title">' + esc(e.title) + '</span>' +
+      '<span class="ec-motion">' + esc(e.motionPoint) + '</span>' +
+      '<span class="ec-badges">' + badges + '</span>' +
+    '</' + tag + '>';
+  }
+
+  function render(){
+    var list = filtered();
+    $grid.innerHTML = list.map(cardHtml).join('');
+    $empty.hidden = list.length > 0;
+    $grid.hidden = list.length === 0;
+
+    var summary = [];
+    if(state.cat !== 'all'){ var c = catMap[state.cat]; summary.push(c.emoji + ' ' + c.label); }
+    if(state.target !== 'all'){ var m = modeMap[state.target]; summary.push(m.emoji + ' ' + m.chip); }
+    if(state.home) summary.push('🏠 집 5분');
+    if(state.q.trim()) summary.push('“' + esc(state.q.trim()) + '”');
+
+    if(isFiltered()){
+      $result.innerHTML = '조건에 맞는 실험 <b>' + list.length + '</b>개 <span class="result-hint">/ 전체 ' + exps.length + '개 · ' + summary.join(' · ') + '</span>';
+    }else{
+      $result.innerHTML = '전체 <b>' + exps.length + '</b>개 <span class="result-hint">· 카드를 누르면 표준 11페이지 설계 미리보기가 열려요</span>';
+    }
+    $reset.hidden = !isFiltered();
+    $('#emptyHint').textContent = isFiltered() ? '선택한 조건(' + summary.join(' · ') + ')에 맞는 실험이 없어요.' : '검색어나 필터를 바꿔 보세요.';
+    saveState();
+  }
+
+  function resetFilters(){
+    state.cat = 'all'; state.target = 'all'; state.home = false; state.q = '';
+    $q.value = '';
+    syncFilterUI(); render();
+    toast('필터를 초기화했어요');
+  }
+
+  /* ── 토스트 ── */
+  function toast(msg){
+    $toast.textContent = msg;
+    $toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ $toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ── 랜덤 픽 ── */
+  function randomPick(){
+    var list = filtered();
+    if(!list.length){ toast('조건에 맞는 실험이 없어요. 필터를 먼저 풀어 주세요.'); return; }
+    var pool = list;
+    if(list.length > 1 && lastPickId){
+      var rest = list.filter(function(e){ return e.id !== lastPickId; });
+      if(rest.length) pool = rest;
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    lastPickId = pick.id;
+    openModal(pick, { pick: true, pool: list.length });
+  }
+
+  /* ── 모달 ── */
+  function modalHtml(e, opts){
+    opts = opts || {};
+    var c = catMap[e.category];
+    var ready = e.status === 'ready';
+    var targetsTxt = e.targets.map(function(k){ var m = modeMap[k]; return m.emoji + ' ' + m.chip; }).join(' · ');
+    var targetBadges = e.targets.map(function(k){ var m = modeMap[k]; return '<span class="badge">' + m.emoji + ' ' + esc(m.chip) + '</span>'; }).join('');
+    var stepsHtml = pages.map(function(p){
+      return '<li><span class="sn">' + String(p.no).padStart(2, '0') + '</span><span><span class="st">' + esc(p.title) + '</span> <span class="sh">' + esc(p.hint) + '</span></span></li>';
+    }).join('');
+    var modesHtml = modes.map(function(m){
+      var on = e.targets.indexOf(m.key) >= 0;
+      return '<div class="mmode' + (on ? ' is-on' : '') + '">' + (on ? '<span class="mrec">추천</span>' : '') +
+        '<div class="mmh"><span aria-hidden="true">' + m.emoji + '</span>' + esc(m.label) + '</div><p>' + esc(m.point) + '</p></div>';
+    }).join('');
+
+    var kicker = opts.pick
+      ? '<span class="picktag">🎲 오늘의 랜덤 픽</span><span>현재 조건 ' + opts.pool + '개 중 1개</span>'
+      : '<span>#' + e.id + ' · ' + c.emoji + ' ' + esc(c.label) + '</span>';
+
+    var chips = '<span class="ec-status ' + (ready ? 'ready' : 'pending') + '">' + (ready ? '▶ 실행' : '📋 제작 대기') + '</span>' +
+      '<span class="mchip-cat">' + c.emoji + ' ' + esc(c.label) + '</span>' + targetBadges +
+      (e.homeReady ? '<span class="badge home">🏠 집에서 5분 가능</span>' : '');
+
+    var reqText = '실험 덱 #' + e.id + ' 「' + e.title + '」 실험을 1호로 제작해 줘.';
+    var promptLink = MINI_PROMPT
+      ? '<a class="mbtn ghost" href="prompt:' + esc(reqText) + '">💬 피클에게 1호 제작 요청</a>'
+      : '';
+    var copyBtn = MINI_PROMPT ? '' : '<button class="mbtn" type="button" id="copyReq" data-copy="' + esc(reqText) + '">📋 요청 문구 복사</button>';
+    var act = ready
+      ? '<a class="mbtn go" href="' + esc(e.url) + '">▶ 지금 실행하기</a>'
+      : copyBtn + promptLink;
+    var reqBox = ready ? '' : '<div class="reqbox"><span class="req-k">요청 문구</span><p class="reqtext" id="reqText">' + esc(reqText) + '</p></div>' +
+      (MINI_PROMPT ? '<p class="req-hint">위 문구를 길게 눌러 복사하거나, 아래 버튼으로 피클에게 바로 보내세요.</p>' : '');
+
+    var reroll = opts.pick
+      ? '<div class="mpickrow"><button class="mbtn ghost" type="button" id="rerollBtn">🎲 다른 실험 다시 뽑기</button><span class="mpick-note">조건을 바꾸면 그 안에서 다시 뽑아요</span></div>'
+      : '';
+
+    return '' +
+      '<div class="mkicker">' + kicker + '</div>' +
+      '<h2 class="mtitle" id="mTitle">' + esc(e.title) + '</h2>' +
+      '<div class="mchips">' + chips + '</div>' +
+      '<div class="mblock"><h3>모션그래픽 핵심 포인트</h3><p>' + esc(e.motionPoint) + '</p></div>' +
+      '<div class="mgrid">' +
+        '<div class="mblock"><h3>노션 출처</h3><p>' + esc(e.source) + '</p></div>' +
+        '<div class="mblock"><h3>추천 대상</h3><p>' + esc(targetsTxt) + '</p></div>' +
+        '<div class="mblock"><h3>향후 경로</h3><p class="mpath">' + esc(e.url) + '</p></div>' +
+        '<div class="mblock"><h3>집에서 5분</h3><p>' + (e.homeReady ? '🏠 가정용 대체 준비물로 가능' : '실험실·교구 준비 필요') + '</p></div>' +
+      '</div>' +
+      reroll +
+      '<section class="msec"><h3>표준 11페이지 제작 설계 미리보기 <small>45분 차시 모듈</small></h3><ol class="steps">' + stepsHtml + '</ol></section>' +
+      '<section class="msec"><h3>4모드 활용 포인트</h3><div class="mmodes">' + modesHtml + '</div></section>' +
+      '<section class="mcta"><h3>1호로 제작 요청하기</h3>' +
+        '<p>이 실험을 먼저 보고 싶다면 <b>“#' + e.id + ' 실험을 1호로 제작해 줘”</b>라고 피클에게 말해 주세요. 이 설계 그대로 <b>표준 11페이지 · 45분 차시 모듈</b>로 만들어 드려요.</p>' +
+        reqBox +
+        '<div class="mcta-actions">' + act + '</div>' +
+      '</section>';
+  }
+
+  function openModal(e, opts){
+    lastFocus = document.activeElement;
+    $sheet.setAttribute('data-cat', e.category);
+    $mbody.innerHTML = modalHtml(e, opts);
+    $modal.hidden = false;
+    document.body.classList.add('modal-open');
+    $mbody.scrollTop = 0;
+    $toast.classList.remove('show');
+    try{ localStorage.setItem('lastPick', e.id); }catch(err){}
+    setTimeout(function(){ try{ $sheet.focus({preventScroll: true}); }catch(err){ try{ $sheet.focus(); }catch(e2){} } }, 30);
+  }
+  function closeModal(){
+    if($modal.hidden) return;
+    $modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(err){} }
+  }
+
+  /* [WEB_ONLY_START] 복사 기능 — 피클 미니앱 빌드에서는 클립보드 API가 없어 통째로 빠진다 */
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(err){ return false; }
+  }
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }, function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  /* [WEB_ONLY_END] */
+
+  /* ── 이벤트 ── */
+  $('#cats').addEventListener('click', function(ev){
+    var b = ev.target.closest('.cat'); if(!b) return;
+    state.cat = b.dataset.cat; syncFilterUI(); render();
+  });
+  $('#targets').addEventListener('click', function(ev){
+    var b = ev.target.closest('.tchip'); if(!b) return;
+    state.target = b.dataset.target; syncFilterUI(); render();
+  });
+  $('#homeToggle').addEventListener('click', function(){
+    state.home = !state.home; syncFilterUI(); render();
+  });
+  $q.addEventListener('input', function(){
+    state.q = $q.value.slice(0, 80); syncFilterUI(); render();
+  });
+  $('#qClear').addEventListener('click', function(){
+    state.q = ''; $q.value = ''; syncFilterUI(); render(); $q.focus();
+  });
+  $reset.addEventListener('click', resetFilters);
+  $('#emptyReset').addEventListener('click', resetFilters);
+  $('#randomTop').addEventListener('click', randomPick);
+
+  $grid.addEventListener('click', function(ev){
+    var card = ev.target.closest('.ecard'); if(!card) return;
+    var e = exps.filter(function(x){ return x.id === card.dataset.id; })[0]; if(!e) return;
+    if(e.status === 'ready') return; // 완성된 실험은 <a href> 카드가 직접 이동한다
+    openModal(e, {});
+  });
+
+  $modal.addEventListener('click', function(ev){
+    if(ev.target.closest('[data-close]')){ closeModal(); return; }
+    /* [WEB_ONLY_START] */
+    var copyBtn = ev.target.closest('#copyReq');
+    if(copyBtn){
+      var text = copyBtn.getAttribute('data-copy') || '';
+      copyText(text).then(function(ok){
+        toast(ok ? '요청 문구를 복사했어요! 채팅에 그대로 붙여 넣어 주세요.' : '복사가 안 되면 “' + text + '”라고 말해 주세요.');
+      });
+      return;
+    }
+    /* [WEB_ONLY_END] */
+    if(ev.target.closest('#rerollBtn')){ randomPick(); return; }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if($modal.hidden) return;
+    if(ev.key === 'Escape'){ ev.preventDefault(); closeModal(); return; }
+    if(ev.key === 'Tab'){
+      var f = $$('button, a[href], input, [tabindex]:not([tabindex="-1"])', $sheet).filter(function(el){ return el.offsetParent !== null && !el.disabled; });
+      if(!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+      else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+    }
+  });
+
+  renderCats(); renderTargets(); syncFilterUI(); render();
+})();
+</script>
+</body>
+</html>

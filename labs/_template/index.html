@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide data-exp="표준 11페이지 템플릿 · #01 푸아송 스팟" data-home="../../index.html">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050915">
+<meta name="color-scheme" content="dark">
+<title>표준 11페이지 템플릿 — 실험 덱 (Lab Deck)</title>
+<!-- 공통 뼈대: ../../shared/lab-core.css · ../../shared/lab-core.js -->
+<link rel="stylesheet" href="../../shared/lab-core.css">
+<style>
+  /* 템플릿에서만 쓰는 작은 모양들 — 실제 차시를 만들 때는 이 파일을 복사해 내용만 바꾼다. */
+  body.ld[data-cat="light"]{--ld-cat:#ff6b81;--ld-cat-soft:rgba(255,107,129,.15)}
+  .tpl-cover-h1{font-family:var(--ld-display);font-weight:400;font-size:clamp(40px,8vw,84px);line-height:1.04;letter-spacing:-.02em;margin:0;color:#f8fbff}
+  .tpl-cover-h1 small{display:block;font-size:clamp(18px,2.6vw,30px);color:var(--ld-cat);margin-bottom:8px;letter-spacing:0}
+  .tpl-lead{font-size:clamp(17px,2.2vw,24px);line-height:1.55;color:var(--ld-ink2);margin:0;max-width:760px}
+  .tpl-hint{font-size:14px;color:var(--ld-mute);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tpl-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+  .tpl-two .ld-panel h3,.ld-panel h3{margin:0 0 8px;font-size:16px;font-weight:800;color:#f3f8ff}
+  .tpl-two .ld-panel p,.ld-panel p{margin:0;color:var(--ld-ink2);line-height:1.6}
+  .tpl-panel-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--ld-cat);margin-bottom:8px}
+  .tpl-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .tpl-opt{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:12px;border:1px solid var(--ld-line);background:rgba(255,255,255,.04);font-weight:700;font-size:15px;color:var(--ld-ink2)}
+  .tpl-stage{position:relative;min-height:200px;display:grid;place-items:center;border-radius:18px;border:1px dashed var(--ld-line2);background:rgba(255,255,255,.03);color:var(--ld-mute);text-align:center;padding:22px}
+  .tpl-stage b{display:block;color:#eaf3ff;font-size:17px;margin-bottom:4px}
+  .tpl-big{font-size:clamp(18px,2.4vw,26px);font-weight:800;line-height:1.5;color:#f4f9ff;margin:0}
+  .tpl-os{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+  .tpl-os .ld-panel h3{font-size:14px;color:var(--ld-cat)}
+</style>
+</head>
+<body data-cat="light" data-default-mode="class">
+
+<!-- 01 · 표지 (배경 모션 자리) -->
+<section class="ld-slide ld-cover" data-title="표지">
+  <div class="ld-inner">
+    <span class="ld-kicker"><span class="ld-dot"></span>#01 · 🔴 빛·양자 · 표준 11페이지 템플릿</span>
+    <h1 class="tpl-cover-h1"><small>아라고 스팟</small>푸아송 스팟</h1>
+    <p class="tpl-lead">원형 장애물 바로 뒤, 빛이 하나도 닿지 않아야 할 정중앙에 왜 밝은 점이 생길까?</p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <span class="ld-chip">🏫 수업</span><span class="ld-chip">🔭 영재</span><span class="ld-chip">👩‍🏫 교사연수</span><span class="ld-chip">🎤 대중강의</span>
+      <span class="ld-chip">🏠 집에서 5분</span>
+    </div>
+    <p class="tpl-hint">👉 화면을 좌우로 밀거나 <b>← → 키로</b> 넘기세요 · 위쪽에서 4가지 모드를 바꿀 수 있어요</p>
+  </div>
+</section>
+
+<!-- 02 · 도입 -->
+<section class="ld-slide" data-title="도입">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>02 · 도입</span>
+      <h2 class="ld-h2">빛은 장애물 뒤에서 무엇을 할까?</h2>
+      <p class="ld-lead">동그란 장애물을 세우고 그 뒤 벽에 레이저를 비추면, 그림자 한가운데에 무엇이 보일까요?</p>
+    </header>
+    <div class="ld-panel">
+      <div class="tpl-panel-tag">🗣 오늘의 질문</div>
+      <p class="tpl-big">“빛은 곧게 가니까, 장애물 뒤 정중앙은 어두울 것이다.”<br>정말 그럴까요?</p>
+    </div>
+    <div class="ld-panel" data-modes="class">
+      <h3>🏫 수업 진행 메모</h3>
+      <p>손을 들어 예상하게 한 뒤, 3페이지에서 이유를 한 줄씩 적게 합니다.</p>
+    </div>
+    <div class="ld-panel" data-modes="training lecture">
+      <h3>👩‍🏫🎤 연수·강의 메모</h3>
+      <p>교사·청중에게 먼저 “어두울 것이다”라는 오개념을 확인시키고, 어디서 빛이 휘어 들어오는지 묻게 합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · 예상 -->
+<section class="ld-slide" data-title="예상">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>03 · 예상</span>
+      <h2 class="ld-h2">결과를 먼저 예상해 보세요</h2>
+    </header>
+    <div class="tpl-opts">
+      <span class="tpl-opt">① 완전히 어둡다</span>
+      <span class="tpl-opt">② 가장자리만 조금 밝다</span>
+      <span class="tpl-opt">③ 정중앙에 밝은 점이 생긴다</span>
+    </div>
+    <div class="ld-panel">
+      <button class="ld-btn gold" type="button" data-reveal="#predictAns" aria-expanded="false">정답 확인하기</button>
+      <div id="predictAns" class="ld-reveal-box" hidden>
+        <p class="tpl-big">정답은 ③! 장애물 가장자리를 스쳐 휘어 들어온 빛이 정중앙에서 만나 밝은 점을 만듭니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · 실제 실험 (실험실 ↔ 집 대체품) -->
+<section class="ld-slide" data-title="실제 실험">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>04 · 실제 실험</span>
+      <h2 class="ld-h2">실험실 준비물 ↔ 집 대체 준비물</h2>
+    </header>
+    <div class="tpl-two">
+      <div class="ld-panel">
+        <div class="tpl-panel-tag">🔬 실험실</div>
+        <h3>레이저 · 작은 금속구 · 광학대</h3>
+        <p>구슬을 스탠드에 고정하고 레이저를 정확히 맞춰 벽면에 푸아송 스팟을 관찰합니다.</p>
+      </div>
+      <div class="ld-panel">
+        <div class="tpl-panel-tag">🏠 집에서 5분</div>
+        <h3>레이저 포인터 · 작은 구슬(공) · 이쑤시개 받침</h3>
+        <p>구슬을 이쑤시개 끝에 올리고 어두운 방에서 벽면에 비춥니다. 손전등은 너무 커서 레이저가 더 잘 보여요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · 시뮬레이션 -->
+<section class="ld-slide" data-title="시뮬레이션">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>05 · 시뮬레이션</span>
+      <h2 class="ld-h2">직접 조작해 보기</h2>
+      <p class="ld-lead">슬라이더로 구슬 크기와 파장을 바꾸면 회절 무늬가 어떻게 달라질까요?</p>
+    </header>
+    <div class="tpl-stage">
+      <div><b>🛠 여기에 인터랙티브 시뮬레이션(캔버스/SVG)이 들어갑니다</b>실제 차시에서는 결과를 누른 뒤 공개하는 패널과 함께 이 자리를 채웁니다.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · 원리 ① -->
+<section class="ld-slide" data-title="원리 ①">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>06 · 원리 ①</span>
+      <h2 class="ld-h2">장애물 가장자리를 지나는 빛은 휘어진다</h2>
+    </header>
+    <div class="ld-panel"><p class="tpl-big">회절 — 빛이 장애물 가장자리를 지날 때 곧게만 가지 않고 원형 장애물의 둘레를 따라 휘어 들어갑니다.</p></div>
+    <div class="ld-panel" data-modes="genius"><h3>🔭 영재 심화 질문</h3><p>구슬이 가까울수록 점의 크기와 밝기는 어떻게 바뀔까요? 직접 예측하고 시뮬레이션으로 확인해 보세요.</p></div>
+  </div>
+</section>
+
+<!-- 07 · 원리 ② -->
+<section class="ld-slide" data-title="원리 ②">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>07 · 원리 ②</span>
+      <h2 class="ld-h2">정중앙에서 모든 빛이 같은 거리를 지나온다</h2>
+    </header>
+    <div class="ld-panel"><p class="tpl-big">보강간섭 — 둘레 어디를 지나든 정중앙까지 거리가 같아서, 휘어 들어온 빛들이 모두 같은 위상으로 만나 밝아집니다.</p></div>
+    <div class="ld-panel" data-modes="training"><h3>👩‍🏫 연수 오개념 포인트</h3><p>“빛이 구슬을 뚫고 지나간다”가 아니라, 구슬 둘레를 휘어 도는 회절광의 보강간섭임을 짚어 줍니다.</p></div>
+  </div>
+</section>
+
+<!-- 08 · 확인 문제 -->
+<section class="ld-slide" data-title="확인 문제">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>08 · 확인 문제</span>
+      <h2 class="ld-h2">확인 문제 — 정답은 누른 뒤!</h2>
+    </header>
+    <div class="ld-panel">
+      <p class="tpl-big" style="margin-bottom:12px">Q. 구슬을 조금 옆으로 옮기면 밝은 점은 어디로 움직일까요?</p>
+      <button class="ld-btn" type="button" data-reveal="#checkAns" aria-expanded="false">정답 보기</button>
+      <div id="checkAns" class="ld-reveal-box" hidden><p class="tpl-big">A. 구슬과 함께 옮겨 갑니다 — 점은 항상 “구슬 바로 뒤 정중앙”에 생깁니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · 미니게임 -->
+<section class="ld-slide" data-title="미니게임">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>09 · 미니게임</span>
+      <h2 class="ld-h2">놀이로 굳히기</h2>
+    </header>
+    <div class="tpl-stage"><div><b>🎮 여기에 미니게임이 들어갑니다</b>밀고 당기고 맞히는 3~5분짜리 짧은 인터랙션.</div></div>
+  </div>
+</section>
+
+<!-- 10 · 서술·도전 -->
+<section class="ld-slide" data-title="서술·도전">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>10 · 서술·도전</span>
+      <h2 class="ld-h2">내 말로 설명해 보기</h2>
+    </header>
+    <div class="ld-panel">
+      <h3>✍ 서술형 질문</h3>
+      <p class="tpl-big">“빛은 곧게 간다”는 말과 푸아송 스팟은 모순처럼 보입니다. 어떻게 함께 참일 수 있는지 두 문장으로 설명해 보세요.</p>
+    </div>
+    <div class="ld-panel" data-modes="genius"><h3>🔭 영재 도전 미션</h3><p>직경 2 mm 구슬을 1 m 떨어진 벽에 비췄을 때 생기는 점의 대략적인 지름을 회절 공식으로 어림해 보세요.</p></div>
+  </div>
+</section>
+
+<!-- 11 · 정리 3카드 (표준 상호작용) -->
+<section class="ld-slide ld-end" data-title="정리 3카드">
+  <div class="ld-inner top">
+    <header class="ld-shead">
+      <span class="ld-kicker"><span class="ld-dot"></span>11 · 정리</span>
+      <h2 class="ld-h2">오늘 배운 것, 카드를 눌러 열어 보세요</h2>
+    </header>
+
+    <div class="ld-cards" data-endcards>
+      <button class="ld-card" type="button">
+        <span class="ld-card-head"><span class="ld-card-no">①</span><span class="ld-card-title">푸아송 스팟이란?</span><span class="ld-card-plus">+</span></span>
+        <span class="ld-card-body">원형 장애물 바로 뒤 정중앙에 빛이 휘어 모여 생기는 밝은 점.</span>
+      </button>
+      <button class="ld-card" type="button">
+        <span class="ld-card-head"><span class="ld-card-no">②</span><span class="ld-card-title">왜 정중앙일까?</span><span class="ld-card-plus">+</span></span>
+        <span class="ld-card-body">둘레 어디서 와도 거리가 같아 같은 위상으로 만나는 보강간섭! </span>
+      </button>
+      <button class="ld-card" type="button">
+        <span class="ld-card-head"><span class="ld-card-no">③</span><span class="ld-card-title">어디에 쓰일까?</span><span class="ld-card-plus">+</span></span>
+        <span class="ld-card-body">별이 행성 뒤에 숨는 순간 잠깐 밝아지는 푸아송 스팟으로 외행성을 찾습니다.</span>
+      </button>
+    </div>
+
+    <button class="ld-curious" type="button" aria-expanded="false">
+      <span class="ld-card-plus">+</span>
+      <span class="ld-curious-title">다음 시간 궁금증 — 카드를 3장 다 연 뒤에 눌러 보세요</span>
+      <span class="ld-curious-body">장애물이 원이 아니라 네모라면? 정중앙에 밝은 점이 생길까요, 사라질까요?</span>
+    </button>
+  </div>
+</section>
+
+<script src="../../shared/lab-core.js"></script>
+</body>
+</html>
