@@ -483,7 +483,7 @@ button,input{font-family:inherit}
     if(isFiltered()){
       $result.innerHTML = '조건에 맞는 실험 <b>' + list.length + '</b>개 <span class="result-hint">/ 전체 ' + exps.length + '개 · ' + summary.join(' · ') + '</span>';
     }else{
-      $result.innerHTML = '전체 <b>' + exps.length + '</b>개 <span class="result-hint">· 카드를 누르면 표준 11페이지 설계 미리보기가 열려요</span>';
+      $result.innerHTML = '전체 <b>' + exps.length + '</b>개 <span class="result-hint">· ▶ 실행 카드는 바로 열리고, 제작 대기 카드는 설계 미리보기가 열려요</span>';
     }
     $reset.hidden = !isFiltered();
     $('#emptyHint').textContent = isFiltered() ? '선택한 조건(' + summary.join(' · ') + ')에 맞는 실험이 없어요.' : '검색어나 필터를 바꿔 보세요.';

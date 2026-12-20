@@ -162,8 +162,8 @@ window.LAB_DECK = {
       "class": 56
     },
     "homeReady": 46,
-    "pending": 75,
-    "ready": 0
+    "pending": 74,
+    "ready": 1
   },
   "experiments": [
     {
@@ -179,7 +179,7 @@ window.LAB_DECK = {
       ],
       "homeReady": false,
       "motionPoint": "원형 장애물 뒤 정중앙 밝은 점 회절·보강간섭 시뮬",
-      "status": "pending",
+      "status": "ready",
       "url": "labs/01-poisson-spot/index.html"
     },
     {

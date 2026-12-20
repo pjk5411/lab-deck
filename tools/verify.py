@@ -183,14 +183,15 @@ def test_hub(browser, key, res, errors_all):
 
     # ── card detail modal ──
     page.click("#resetBtn"); page.wait_for_timeout(120)
-    page.click('#grid .ecard[data-id="01"]'); page.wait_for_timeout(320)
+    r["ready_card"] = page.evaluate("""() => { const c = document.querySelector('#grid .ecard[data-id="01"]'); return c ? {tag: c.tagName, href: c.getAttribute('href'), hasRun: (c.textContent || '').includes('실행')} : null; }""")
+    page.click('#grid .ecard[data-id="02"]'); page.wait_for_timeout(320)
     r["detail_visible"] = page.locator("#modal").is_visible()
     r["detail_steps"] = page.locator("#mBody .steps li").count()
     r["detail_modes"] = page.locator("#mBody .mmode").count()
     r["detail_modes_on"] = page.locator("#mBody .mmode.is-on").count()
     body_text = page.locator("#mBody").inner_text()
-    r["detail_has_source"] = "시도해볼 실험" in body_text
-    r["detail_has_path"] = "labs/01-poisson-spot/index.html" in body_text
+    r["detail_has_source"] = "교사 연수" in body_text
+    r["detail_has_path"] = "labs/02-laser-hair-single-slit/index.html" in body_text
     r["detail_has_cta"] = page.locator("#copyReq").count() == 1
     r["detail_no_placeholder"] = ("__MINI_PROMPT__" not in body_text) and ("MINI_PROMPT" not in body_text) and page.locator('#mBody a[href^="prompt:"]').count() == 0
     r["req_text"] = page.locator("#reqText").inner_text() if page.locator("#reqText").count() else ""
@@ -212,7 +213,9 @@ def test_hub(browser, key, res, errors_all):
     r["data_ok"] = (
         len(exps) == 75
         and [e["number"] for e in exps] == list(range(1, 76))
-        and all(e.get("title") and e.get("motionPoint") and e.get("source") and e.get("url") and e.get("targets") and e.get("status") == "pending" for e in exps)
+        and all(e.get("title") and e.get("motionPoint") and e.get("source") and e.get("url") and e.get("targets") and e.get("status") in ("pending", "ready") for e in exps)
+        and D["counts"]["ready"] == 1 and D["counts"]["pending"] == 74
+        and next(e for e in exps if e["id"] == "01")["status"] == "ready"
         and D["counts"]["categories"] == {"light": 19, "force": 22, "matter": 16, "bio": 18}
     )
     r["data_hash"] = page.evaluate("() => JSON.stringify(window.LAB_DECK)")
@@ -418,10 +421,12 @@ def main():
         add(f"hub-{key}: 75 cards", h.get("cards") == 75)
         add(f"hub-{key}: filters", h.get("filter_ok"))
         add(f"hub-{key}: random in filter", h.get("pick_in_filter") and h.get("pick_reroll_titles_in_filter"))
-        add(f"hub-{key}: modal", h.get("detail_steps") == 11 and h.get("detail_modes") == 4 and h.get("detail_has_source") and h.get("detail_has_path") and h.get("detail_has_cta") and h.get("detail_no_placeholder") and (h.get("req_text") or "").startswith("실험 덱 #01") and h.get("req_text_selectable") == "text")
+        add(f"hub-{key}: modal", h.get("detail_steps") == 11 and h.get("detail_modes") == 4 and h.get("detail_has_source") and h.get("detail_has_path") and h.get("detail_has_cta") and h.get("detail_no_placeholder") and (h.get("req_text") or "").startswith("실험 덱 #02") and h.get("req_text_selectable") == "text")
         add(f"hub-{key}: audit initial clean", a.get("badCount") == 0 and a.get("spillyCount") == 0 and a.get("overlapCount") == 0 and a.get("spillsCount") == 0 and a.get("docScrollW", 9999) <= a.get("vw", 1) + 1)
         add(f"hub-{key}: audit modal clean", h.get("pick_audit", {}).get("badCount") == 0 and h.get("detail_audit_bottom", {}).get("badCount") == 0)
         add(f"hub-{key}: copyright & no school", "P·J/K 과학 박재국" in (h.get("footer") or "") and not h.get("hasSchoolName"))
+        rc = h.get("ready_card") or {}
+        add(f"hub-{key}: #01 ready card is link", rc.get("tag") == "A" and rc.get("href") == "labs/01-poisson-spot/index.html" and rc.get("hasRun"))
         t = res.get(f"tpl-{key}", {})
         if "error" in t:
             summary["checks"][f"tpl-{key}"] = "EXCEPTION"

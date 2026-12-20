@@ -79,8 +79,8 @@ HOME_TRUE = {
     62, 64, 65, 66, 67, 69, 71, 73,
 }
 
-# 완성된 실험 번호 → status 'ready' (지금은 75종 모두 pending)
-READY: set[int] = set()
+# 완성된 실험 번호 → status 'ready' (#01 푸아송 스팟 45분 모션 랩 완성)
+READY: set[int] = {1}
 
 
 def parse_rows() -> list[dict]:

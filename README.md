@@ -19,11 +19,13 @@ lab-deck/
 │   └── lab-core.js            4모드 스위치 · 터치/키보드 넘김 · ☰ 목차 · 정리 3카드 · 결과 공개
 ├── labs/
 │   ├── _template/index.html   11페이지 표준 템플릿 (이 파일을 복사해 새 실험을 만든다)
-│   └── 01-poisson-spot/…      실험별 차시 모듈 (완성되면 data/experiments.js 의 status → 'ready')
+│   └── 01-poisson-spot/index.html   ① 완성 차시 — #01 푸아송 스팟 (아라고 스팟) 45분 모션 랩 (11페이지)
+│   └── …                      실험별 차시 모듈 (완성되면 data/experiments.js 의 status → 'ready')
 ├── tools/
 │   ├── build_data.py          목록표(마크다운) → data/experiments.js 생성
 │   ├── build_miniapp.py       index.html → 피클 미니앱 단일 파일(mini-apps/lab-deck/index.html) 빌드
-│   └── verify.py              Playwright 검수 (390×740 · 1024×768 · 1280×800)
+│   ├── verify.py              허브·템플릿·미니앱 Playwright 검수 (390×740 · 1024×768 · 1280×800)
+│   └── verify_01.py           #01 차시 전용 Playwright 검수 (11페이지 × 4모드 전수 + 상호작용)
 ├── .nojekyll                  GitHub Pages 에서 labs/_template 까지 그대로 서빙
 └── README.md
 ```
@@ -76,14 +78,14 @@ window.LAB_DECK = {
   categories: [{ key:'light', emoji:'🔴', label:'빛·양자', full, color, soft }, …],
   modes:      [{ key:'class', emoji:'🏫', label:'수업', chip:'수업', point }, …],
   standardPages: [{ no:1, key:'cover', title:'표지', hint:'배경 모션 + 실험 제목' }, … ×11],
-  counts: { categories, targets, homeReady: 46, pending: 75, ready: 0 },
+  counts: { categories, targets, homeReady: 46, pending: 74, ready: 1 },
   experiments: [
     {
       id: "01", number: 1, title: "푸아송 스팟 (아라고 스팟)",
       category: "light", source: "시도해볼 실험",
       targets: ["genius", "training", "lecture"],
       homeReady: false, motionPoint: "원형 장애물 뒤 정중앙 밝은 점 회절·보강간섭 시뮬",
-      status: "pending", url: "labs/01-poisson-spot/index.html"
+      status: "ready", url: "labs/01-poisson-spot/index.html"   // #01 완성 — 허브에서 ▶ 실행으로 바로 이동
     }, … ×75
   ]
 }
@@ -92,7 +94,7 @@ window.LAB_DECK = {
 - `category` 키: `light` | `force` | `matter` | `bio`
 - `targets` 키: `class`(수업) · `genius`(영재) · `training`(연수) · `lecture`(강의)
 - `status`: `pending`(📋 제작 대기) | `ready`(▶ 실행) — 실험을 완성하면 해당 항목을 `ready` 로 바꾼다.
-  (`tools/build_data.py` 로 데이터를 다시 만들 때는 `READY` 집합에 번호를 추가)
+  (`tools/build_data.py` 로 데이터를 다시 만들 때는 `READY` 집합에 번호를 추가 — 현재 `READY = {1}`: #01 완성 · 대기 74종)
 - 원본 출처: `downloads/노션-과학실험-HTML-제작-목록표.md` (노션 `👍과학 수업 활동지, 실험 사진 및 영상` 49건 · `♡시도해볼 실험` 24건 · `중학교과학 교사 전문성신장 연수` · `자료 보관소` 발췌)
 - 75종 분포: 빛·양자 19 / 힘·유체 22 / 전기·물질 16 / 생명·우주·융합 18 · 대상별 수업 56 · 영재 29 · 연수 22 · 강의 28
 
@@ -208,9 +210,32 @@ window.LAB_DECK = {
 
 ---
 
-## 4. 검수 기록
+## 4. 완성 차시 — #01 푸아송 스팟 (아라고 스팟)
+
+`labs/01-poisson-spot/index.html` — 45분 11페이지 모션 랩. 허브 카드 `#01` 이 `▶ 실행` 으로 열린다.
+라이브: https://pjk5411.github.io/lab-deck/labs/01-poisson-spot/
+
+| 쪽 | 내용 |
+| --- | --- |
+| 01 표지 | 암실 모션그래픽(레이저·원형 장애물·스크린 그림자, 패럴랙스) + 생각 열기 질문 (스팟 단서 없음) |
+| 02 도입 | 1818년 파리 과학아카데미 내기 — 푸아송의 반박 → 아라고의 실험 반전 (SVG 3컷) |
+| 03 예상 | 3지선다 → `[결과 확인]` 을 눌러야만 스팟 결과 공개 |
+| 04 실제 실험 | `🔬 실험실 정석 ↔ 🏠 집에서 5분 대체품` 스위치 · 광학 배치도 SVG Draw-on · 동전이 안 되는 이유 · 4단계 · 꿀팁 · 안전 수칙 |
+| 05 시뮬레이션 | 캔버스 암실 광학 벤치 — 빔 넓이/구슬/스크린 거리 슬라이더 + 캔버스 드래그 + 650/532 nm · `입자설 예측 ↔ 파동 실제` · 스크린 정면 회절무늬(Airy) 실시간 |
+| 06 원리 ① | 회절 정의 + 물결·빛 회절 비교 모션 캔버스 |
+| 07 원리 ② | 가장자리 7점 → 정중앙 Draw-on 광선 · Focus Dimming · Δ = 0 보강간섭 vs 벗어난 점 Δ ≈ 0.6λ 상쇄 (실시간 밝기 %) |
+| 08 확인 문제 | 찌그러진 사각형 판 → 정답은 누른 뒤 공개 |
+| 09 미니게임 | 암실 스팟 세팅 챌린지 — 1분 타이머 · 4변인 조절 · Spring 팝업 · 최고 기록(localStorage) |
+| 10 서술·도전 | 4모드별 맞춤 질문·활동(서술형·어림 계산 3미션·연수 활동 설계·청중 활동) |
+| 11 정리 3카드 | ①②③ 순차 열기(노란 깜박임) + `#02 레이저 머리카락 단일슬릿` 궁금증 연결 + 저작권 |
+
+- 4모드마다 각 페이지의 설명·발문·깊이가 `data-modes` 블록으로 바뀐다. 수식 기호 `$` 는 쓰지 않고 `Δ`, `λ` 등 유니코드만 사용. 화면·문서에 학교 이름 없음.
+
+## 5. 검수 기록
 
 - `downloads/lab-deck/` — `390×740` · `1024×768` · `1280×800` 스크린샷과 `verify_result.json` (허브 · 모달 · 랜덤 픽 · 템플릿 · 미니앱)
+- `downloads/lab-deck/01-poisson/` — #01 차시 스크린샷(`v390-*` · `v1024-*` · `v1280-*`)과 `verify_result.json` (11페이지 × 4모드 전수 레이아웃 감사 · 상호작용 98개 체크 통과)
+- #01 검수: `python3 work/lab-deck/tools/verify_01.py` — 390·1024·1280에서 콘솔 에러 0, 가로 넘침·글자 넘침·글자 겹침 0, 시뮬레이션·드래그·게임 100점·타이머 종료·정리 3카드 동작 확인
 - `live_check.json` · `live-*.png` — 라이브 GitHub Pages URL 스모크 검수 결과
 - 검수 스크립트: `work/lab-deck/tools/verify.py` (Playwright Chromium. 이 환경에서는 `LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu` 를 붙여 실행)
 - 피클 미니앱: `mini-apps/lab-deck/index.html` — `mini-app create` 등록 완료(id `a91cd432-c094-4338-87fd-323108c8ed02`, 아이콘 🧪).
