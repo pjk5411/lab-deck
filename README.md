@@ -22,7 +22,9 @@ lab-deck/
 │   └── 01-poisson-spot/…      실험별 차시 모듈 (완성되면 data/experiments.js 의 status → 'ready')
 ├── tools/
 │   ├── build_data.py          목록표(마크다운) → data/experiments.js 생성
-│   └── build_miniapp.py       index.html → 피클 미니앱 단일 파일(mini-apps/lab-deck/index.html) 빌드
+│   ├── build_miniapp.py       index.html → 피클 미니앱 단일 파일(mini-apps/lab-deck/index.html) 빌드
+│   └── verify.py              Playwright 검수 (390×740 · 1024×768 · 1280×800)
+├── .nojekyll                  GitHub Pages 에서 labs/_template 까지 그대로 서빙
 └── README.md
 ```
 
@@ -35,8 +37,12 @@ python3 work/lab-deck/tools/build_miniapp.py     # 미니앱 단일 파일 빌�
 mini-app create mini-apps/lab-deck/index.html --icon 🧪
 ```
 
-GitHub Pages: 저장소 `pjk5411/lab-deck` 의 `main` 루트에 이 폴더 내용을 그대로 올리면
-`https://pjk5411.github.io/lab-deck/` 로 열린다. (저장소가 아직 없으면 로컬 완성 상태로 둔다.)
+GitHub Pages(활성): 저장소 `pjk5411/lab-deck` 의 `main` 루트가 그대로 배포된다.
+
+- 라이브 URL: https://pjk5411.github.io/lab-deck/
+- 11페이지 템플릿: https://pjk5411.github.io/lab-deck/labs/_template/index.html
+- GitHub Pages 설정: Source `Deploy from a branch` → `main` → `/ (root)` (`.nojekyll` 포함)
+- 새 내용을 올릴 때: 이 폴더 내용을 `pjk5411/lab-deck` `main` 에 푸시하면 1분 안에 반영된다.
 
 ---
 
@@ -205,4 +211,7 @@ window.LAB_DECK = {
 ## 4. 검수 기록
 
 - `downloads/lab-deck/` — `390×740` · `1024×768` · `1280×800` 스크린샷과 `verify_result.json` (허브 · 모달 · 랜덤 픽 · 템플릿 · 미니앱)
-- 검수 스크립트: `work/lab-deck/tools/verify.py`
+- `live_check.json` · `live-*.png` — 라이브 GitHub Pages URL 스모크 검수 결과
+- 검수 스크립트: `work/lab-deck/tools/verify.py` (Playwright Chromium. 이 환경에서는 `LD_LIBRARY_PATH=/workspace/.libs/root/usr/lib/x86_64-linux-gnu` 를 붙여 실행)
+- 피클 미니앱: `mini-apps/lab-deck/index.html` — `mini-app create` 등록 완료(id `a91cd432-c094-4338-87fd-323108c8ed02`, 아이콘 🧪).
+  미니앱 빌드에서는 클립보드 API가 없으므로 복사 버튼 대신 **길게 눌러 복사할 수 있는 요청 문구(`#reqText`) + `prompt:` 요청 링크**가 들어간다.
